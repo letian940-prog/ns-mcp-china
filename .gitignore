@@ -5,3 +5,7 @@ dist/
 .DS_Store
 .mcpregistry_github_token
 .mcpregistry_registry_token
+*.tsbuildinfo
+.vscode/
+.idea/
+coverage/

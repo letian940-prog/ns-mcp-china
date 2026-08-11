@@ -1,18 +1,18 @@
 {
   "name": "ns-mcp-china",
-  "version": "1.0.0",
-  "mcpName": "io.github.yourname/ns-mcp-china",
-  "description": "NetSuite ERP MCP server for China region - record CRUD, SuiteQL, saved searches, reports, metadata",
+  "version": "2.0.0",
+  "description": "NetSuite ERP MCP connector with OAuth 2.0 Authorization Code + PKCE, automatic token refresh, and web-based setup wizard",
   "type": "module",
-  "main": "dist/index.js",
+  "main": "bin/ns-mcp-connector.js",
   "bin": {
-    "ns-mcp-china": "dist/index.js"
+    "ns-mcp-china": "bin/ns-mcp-connector.js",
+    "ns-mcp-setup": "bin/ns-mcp-connector.js"
   },
   "scripts": {
+    "setup": "node bin/ns-mcp-connector.js --setup",
+    "start": "node bin/ns-mcp-connector.js",
     "build": "tsc",
-    "dev": "tsc --watch",
-    "start": "node dist/index.js",
-    "prepublishOnly": "npm run build"
+    "dev": "tsc --watch"
   },
   "keywords": [
     "netsuite",
@@ -21,7 +21,9 @@
     "erp",
     "suiteql",
     "ai",
-    "llm"
+    "llm",
+    "oauth2",
+    "pkce"
   ],
   "author": "",
   "license": "MIT",
@@ -37,7 +39,8 @@
     "node": ">=18.0.0"
   },
   "files": [
-    "dist",
+    "bin",
+    "src",
     "README.md",
     "LICENSE",
     "server.json"

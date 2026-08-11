@@ -1,15 +1,15 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "io.github.yourname/ns-mcp-china",
+  "name": "io.github.letian940-prog/ns-mcp-china",
   "title": "NS MCP Tools China",
-  "description": "NetSuite ERP MCP server for China region. Provides 17 tools for record CRUD, SuiteQL queries, saved searches, financial reports, and metadata discovery via NetSuite REST API (SuiteTalk). Supports OAuth 1.0a Token-Based Authentication.",
+  "description": "NetSuite ERP MCP connector with OAuth 2.0 Authorization Code + PKCE flow, automatic token refresh, and web-based setup wizard. Connects to NetSuite's official MCP endpoint with 17 tools for record CRUD, SuiteQL, saved searches, reports, and metadata.",
   "status": "active",
   "repository": {
-    "url": "https://github.com/yourname/ns-mcp-china",
+    "url": "https://github.com/letian940-prog/ns-mcp-china",
     "source": "github"
   },
-  "version": "1.0.0",
-  "homepage": "https://github.com/yourname/ns-mcp-china#readme",
+  "version": "2.0.0",
+  "homepage": "https://github.com/letian940-prog/ns-mcp-china#readme",
   "license": "MIT",
   "keywords": [
     "netsuite",
@@ -19,58 +19,39 @@
     "finance",
     "oracle",
     "suitetalk",
-    "rest-api"
+    "rest-api",
+    "mcp",
+    "oauth2"
   ],
   "packages": [
     {
       "registry_type": "npm",
       "registry_base_url": "https://registry.npmjs.org",
       "identifier": "ns-mcp-china",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "transport": {
         "type": "stdio"
       },
       "environment_variables": [
         {
-          "name": "NS_ACCOUNT_ID",
-          "description": "NetSuite account ID (e.g. 1234567_SB1)",
-          "is_required": true,
-          "is_secret": false,
-          "format": "string"
-        },
-        {
-          "name": "NS_CONSUMER_KEY",
-          "description": "OAuth 1.0a consumer key from NetSuite integration",
-          "is_required": true,
-          "is_secret": true,
-          "format": "string"
-        },
-        {
-          "name": "NS_CONSUMER_SECRET",
-          "description": "OAuth 1.0a consumer secret from NetSuite integration",
-          "is_required": true,
-          "is_secret": true,
-          "format": "string"
-        },
-        {
-          "name": "NS_TOKEN_ID",
-          "description": "OAuth 1.0a access token ID",
-          "is_required": true,
-          "is_secret": true,
-          "format": "string"
-        },
-        {
-          "name": "NS_TOKEN_SECRET",
-          "description": "OAuth 1.0a access token secret",
-          "is_required": true,
-          "is_secret": true,
-          "format": "string"
-        },
-        {
-          "name": "NS_BASE_URL",
-          "description": "Override the auto-generated SuiteTalk base URL (e.g. https://1234567.suitetalk.api.netsuite.com)",
+          "name": "NETSUITE_MCP_URL",
+          "description": "NetSuite MCP endpoint URL (https://{accountId}.suitetalk.api.netsuite.com/services/mcp/v1/all)",
           "is_required": false,
           "is_secret": false,
+          "format": "string"
+        },
+        {
+          "name": "NETSUITE_CLIENT_ID",
+          "description": "OAuth 2.0 Client ID from NetSuite Integration",
+          "is_required": false,
+          "is_secret": true,
+          "format": "string"
+        },
+        {
+          "name": "NETSUITE_CLIENT_SECRET",
+          "description": "OAuth 2.0 Client Secret from NetSuite Integration",
+          "is_required": false,
+          "is_secret": true,
           "format": "string"
         }
       ]

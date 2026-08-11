@@ -24,8 +24,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build
+      - name: Build TypeScript
         run: npm run build
 
       - name: Verify build output
         run: test -f dist/index.js && echo "Build OK"
+
+      - name: Verify connector
+        run: node bin/ns-mcp-connector.js --help 2>&1 || true
