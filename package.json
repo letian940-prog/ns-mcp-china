@@ -1,0 +1,45 @@
+{
+  "name": "ns-mcp-china",
+  "version": "1.0.0",
+  "mcpName": "io.github.yourname/ns-mcp-china",
+  "description": "NetSuite ERP MCP server for China region - record CRUD, SuiteQL, saved searches, reports, metadata",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "ns-mcp-china": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "netsuite",
+    "mcp",
+    "model-context-protocol",
+    "erp",
+    "suiteql",
+    "ai",
+    "llm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ]
+}
