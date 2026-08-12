@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "io.github.letian940-prog/ns-mcp-china",
-  "title": "NS MCP Tools China",
-  "description": "NetSuite ERP MCP connector with OAuth 2.0 Authorization Code + PKCE flow, automatic token refresh, and web-based setup wizard. Connects to NetSuite's official MCP endpoint with 17 tools for record CRUD, SuiteQL, saved searches, reports, and metadata.",
+  "name": "io.github.letian940-prog/netsuite-mcp-workbuddy",
+  "title": "NetSuite MCP for WorkBuddy",
+  "description": "Connect any MCP-compatible AI assistant to NetSuite ERP with OAuth 2.0 Authorization Code + PKCE, automatic token refresh, and a web-based setup wizard. Provides 17 tools for record CRUD, SuiteQL, saved searches, reports, and metadata.",
   "status": "active",
   "repository": {
     "url": "https://github.com/letian940-prog/ns-mcp-china",
     "source": "github"
   },
-  "version": "2.0.0",
+  "version": "2.1.0",
   "homepage": "https://github.com/letian940-prog/ns-mcp-china#readme",
   "license": "MIT",
   "keywords": [
@@ -27,8 +27,8 @@
     {
       "registry_type": "npm",
       "registry_base_url": "https://registry.npmjs.org",
-      "identifier": "ns-mcp-china",
-      "version": "2.0.0",
+      "identifier": "netsuite-mcp-workbuddy",
+      "version": "2.1.0",
       "transport": {
         "type": "stdio"
       },

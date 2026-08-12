@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-08-12
+
+### Changed
+- **Project renamed** from "NS MCP China" to **"NetSuite MCP for WorkBuddy"**
+- npm package name: `ns-mcp-china` → `netsuite-mcp-workbuddy`
+- mcpServers config key: `ns-mcp-china` → `netsuite-mcp-workbuddy`
+- server.json title updated to "NetSuite MCP for WorkBuddy"
+
+### Added
+- **Bilingual README** (Chinese + English) with beginner-friendly step-by-step guide
+- Clear 4-step installation flow: NetSuite config → Clone → Setup wizard → Verify
+- Simplified language throughout — designed for non-technical users
+
 ## [2.0.0] - 2026-08-11
 
 ### Changed

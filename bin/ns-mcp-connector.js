@@ -464,11 +464,11 @@ function updateMcpConfig(connectorPath) {
     }
   } catch {}
 
-  config.mcpServers['ns-mcp-china'] = {
+  config.mcpServers['netsuite-mcp-workbuddy'] = {
     command: process.execPath,
     args: [connectorPath],
     env: {},
-    description: 'NetSuite MCP (auto-managed token)',
+    description: 'NetSuite MCP for WorkBuddy (auto-managed token)',
     disabled: false,
   };
 
@@ -511,6 +511,7 @@ const FORM_HTML = (existing) => `<!DOCTYPE html>
   <div class="card">
     <div class="logo">N</div>
     <h1>连接 NetSuite MCP</h1>
+    <p class="sub">NetSuite MCP for WorkBuddy · 填写以下信息，一键连接</p>
     <p class="sub">填写以下信息，一键连接 NetSuite MCP 服务</p>
     <form id="form">
       <div class="field">
@@ -604,7 +605,7 @@ h1{font-size:22px;margin-bottom:8px}
     <ol>
       <li><b>退出 WorkBuddy</b>（Cmd+Q，不是关窗口）</li>
       <li><b>重新打开 WorkBuddy</b></li>
-      <li>进入 连接器 \u2192 自定义连接器 \u2192 找到 ns-mcp-china \u2192 点 Trust</li>
+      <li>进入 连接器 \u2192 自定义连接器 \u2192 找到 netsuite-mcp-workbuddy \u2192 点 Trust</li>
       <li>告诉 AI：「查询 NetSuite 的所有 subsidiary」测试连接</li>
     </ol>
   </div>
@@ -765,7 +766,7 @@ async function runWebSetup() {
   server.listen(PORT, HOST, () => {
     const url = `http://${HOST}:${PORT}`;
     console.log('\n  ========================================');
-    console.log('  NetSuite MCP 配置工具');
+    console.log('  NetSuite MCP for WorkBuddy — 配置工具');
     console.log('  ========================================');
     console.log(`\n  配置页面: ${url}`);
     console.log('\n  正在打开浏览器...\n');

@@ -1,11 +1,11 @@
 {
-  "name": "ns-mcp-china",
-  "version": "2.0.0",
-  "description": "NetSuite ERP MCP connector with OAuth 2.0 Authorization Code + PKCE, automatic token refresh, and web-based setup wizard",
+  "name": "netsuite-mcp-workbuddy",
+  "version": "2.1.0",
+  "description": "NetSuite MCP for WorkBuddy — Connect any MCP-compatible AI assistant to NetSuite ERP with OAuth 2.0, automatic token refresh, and a web-based setup wizard",
   "type": "module",
   "main": "bin/ns-mcp-connector.js",
   "bin": {
-    "ns-mcp-china": "bin/ns-mcp-connector.js",
+    "netsuite-mcp-workbuddy": "bin/ns-mcp-connector.js",
     "ns-mcp-setup": "bin/ns-mcp-connector.js"
   },
   "scripts": {
@@ -23,7 +23,8 @@
     "ai",
     "llm",
     "oauth2",
-    "pkce"
+    "pkce",
+    "workbuddy"
   ],
   "author": "",
   "license": "MIT",
