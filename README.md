@@ -310,15 +310,48 @@ node bin/ns-mcp-connector.js --setup
 
 > 设置了 env 变量后，连接器会在首次运行时自动触发 OAuth（无需手动跑 `--setup`）。
 
+### Kimi Work（月之暗面桌面智能体）✨ 一条命令
+
+已完成 `--setup` 授权后，只需：
+
+```bash
+node bin/ns-mcp-connector.js --kimi
+```
+
+它会自动把连接器写进 Kimi Work 的 MCP 配置：
+
+```
+~/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/kimi-code/home/mcp.json
+```
+
+然后**完全退出 Kimi Work 并重启**，新开会话即可用。Token 与 WorkBuddy 共用（`~/.ns-mcp/tokens.json`），任一客户端刷新后另一边自动生效。
+
+也可以手动写该文件（Windows 路径为 `%APPDATA%\kimi-desktop\daimon-share\daimon\runtime\kimi-code\home\mcp.json`，或用环境变量 `KIMI_WORK_HOME` 指定自定义路径）：
+
+```json
+{
+  "mcpServers": {
+    "netsuite": {
+      "command": "node",
+      "args": ["/你的路径/ns-mcp-china/bin/ns-mcp-connector.js"],
+      "env": {}
+    }
+  }
+}
+```
+
+> 提示：如果 Kimi Work 更新后配置丢失，重跑一次 `--kimi` 即可恢复。
+
 ---
 
 ## 技术原理
 
-### 两种模式，一个文件
+### 三种模式，一个文件
 
 | 模式 | 命令 | 作用 |
 |---|---|---|
 | **配置向导** | `node bin/ns-mcp-connector.js --setup` | 打开浏览器，填 3 个框完成 OAuth 授权 |
+| **Kimi Work 安装** | `node bin/ns-mcp-connector.js --kimi` | 一条命令安装到 Kimi Work |
 | **MCP 代理** | `node bin/ns-mcp-connector.js`（由 AI 助手自动调用） | 转发 MCP 消息 + 自动管理 Token |
 
 ### Token 生命周期
@@ -660,15 +693,48 @@ Edit `.cursor/mcp.json` with the same format.
 
 > When env variables are set, the connector can auto-trigger OAuth on first run without `--setup`.
 
+### Kimi Work (Moonshot desktop agent) ✨ One command
+
+After completing `--setup` once, just run:
+
+```bash
+node bin/ns-mcp-connector.js --kimi
+```
+
+It writes the connector into Kimi Work's MCP config:
+
+```
+~/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/kimi-code/home/mcp.json
+```
+
+Then **fully quit and restart Kimi Work** and start a new session. Tokens are shared with WorkBuddy (`~/.ns-mcp/tokens.json`) — a refresh from either client works for both.
+
+You can also write the file manually (Windows: `%APPDATA%\kimi-desktop\daimon-share\daimon\runtime\kimi-code\home\mcp.json`, or set the `KIMI_WORK_HOME` environment variable for a custom path):
+
+```json
+{
+  "mcpServers": {
+    "netsuite": {
+      "command": "node",
+      "args": ["/your/path/ns-mcp-china/bin/ns-mcp-connector.js"],
+      "env": {}
+    }
+  }
+}
+```
+
+> Tip: if a Kimi Work update wipes the config, just run `--kimi` again.
+
 ---
 
 ## How It Works
 
-### Two Modes, One File
+### Three Modes, One File
 
 | Mode | Command | Purpose |
 |---|---|---|
 | **Setup** | `node bin/ns-mcp-connector.js --setup` | Web UI for first-time configuration |
+| **Kimi Work install** | `node bin/ns-mcp-connector.js --kimi` | Install into Kimi Work |
 | **Proxy** | `node bin/ns-mcp-connector.js` (called by AI assistant) | Forwards MCP messages + manages tokens |
 
 ### Token Lifecycle

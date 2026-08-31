@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-08-31
+
+### Added
+- **Kimi Work support**: new `--kimi` command installs the connector into Kimi Work's MCP config in one shot
+- Auto-detects Kimi Work runtime dir (macOS/Windows), honors `KIMI_WORK_HOME` env var
+- Tokens shared across WorkBuddy and Kimi Work (`~/.ns-mcp/tokens.json`) — refresh from either client works for both
+- README: bilingual "Kimi Work" sections and updated mode table
+
 ## [2.1.0] - 2026-08-12
 
 ### Changed

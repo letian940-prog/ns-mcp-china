@@ -2,19 +2,21 @@
 /**
  * NetSuite MCP Connector
  *
- * Two modes:
+ * Three modes:
  *   --setup   Web-based setup tool (Dify-like experience)
+ *   --kimi    Install connector into Kimi Work's mcp.json
  *   default   MCP proxy with automatic token refresh
  *
  * Usage:
- *   node ns-mcp-connector.js --setup     # Run web setup UI
+ *   node ns-mcp-connector.js --setup     # Run web setup UI (first-time OAuth)
+ *   node ns-mcp-connector.js --kimi      # Install into Kimi Work
  *   node ns-mcp-connector.js             # Run as MCP proxy (used by mcp.json)
  *
  * Architecture (proxy mode):
- *   WorkBuddy (stdio) ←→ Connector ←→ NetSuite MCP endpoint (HTTP)
- *                          ↕
- *                    Token management
- *                    (OAuth + auto-refresh)
+ *   Client (stdio) ←→ Connector ←→ NetSuite MCP endpoint (HTTP)
+ *                       ↕
+ *                 Token management
+ *                 (OAuth + auto-refresh)
  */
 
 import http from 'http';
@@ -476,6 +478,94 @@ function updateMcpConfig(connectorPath) {
   fs.writeFileSync(MCP_CONFIG_FILE, JSON.stringify(config, null, 2) + '\n');
 }
 
+// ============================================================
+// Kimi Work Integration (--kimi mode)
+// ============================================================
+
+function getKimiWorkHome() {
+  if (process.env.KIMI_WORK_HOME) return process.env.KIMI_WORK_HOME;
+  if (process.platform === 'darwin') {
+    return path.join(os.homedir(), 'Library', 'Application Support', 'kimi-desktop', 'daimon-share', 'daimon', 'runtime', 'kimi-code', 'home');
+  }
+  if (process.platform === 'win32') {
+    const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
+    return path.join(appData, 'kimi-desktop', 'daimon-share', 'daimon', 'runtime', 'kimi-code', 'home');
+  }
+  return path.join(os.homedir(), '.local', 'share', 'kimi-desktop', 'daimon-share', 'daimon', 'runtime', 'kimi-code', 'home');
+}
+
+function installKimiWork() {
+  console.log(`
+  ╔══════════════════════════════════════════╗
+  ║   NetSuite MCP → Kimi Work 安装向导      ║
+  ╚══════════════════════════════════════════╝
+  `);
+
+  const token = loadToken();
+  if (!token) {
+    console.log('  ✗ 未找到已保存的 NetSuite 凭据 (~/.ns-mcp/tokens.json)');
+    console.log('    请先完成 NetSuite 授权:');
+    console.log('      node ns-mcp-connector.js --setup');
+    console.log('    授权成功后，再运行本命令安装到 Kimi Work。\n');
+    process.exit(1);
+  }
+  console.log(`  ✓ 找到已授权的 NetSuite 账号: ${token.account_id}`);
+
+  const home = getKimiWorkHome();
+  const configFile = path.join(home, 'mcp.json');
+  console.log(`\n  Kimi Work 运行时目录: ${home}`);
+
+  if (!fs.existsSync(home)) {
+    console.log('  ⚠ 该目录尚不存在（Kimi Work 可能未安装或从未启动过）。');
+    console.log('    将直接创建目录并写入配置。');
+    console.log('    如果之后 Kimi Work 未识别到 MCP，请先启动一次 Kimi Work，再重跑本命令。\n');
+  }
+
+  // Preserve existing config from other MCP servers
+  let config = { mcpServers: {} };
+  try {
+    if (fs.existsSync(configFile)) {
+      config = JSON.parse(fs.readFileSync(configFile, 'utf-8'));
+      if (!config.mcpServers) config.mcpServers = {};
+    }
+  } catch {
+    console.log('  ⚠ 现有 mcp.json 无法解析，将重新创建。');
+  }
+
+  config.mcpServers['netsuite'] = {
+    command: process.execPath,
+    args: [SCRIPT_PATH],
+    env: {},
+  };
+
+  try {
+    fs.mkdirSync(home, { recursive: true });
+    fs.writeFileSync(configFile, JSON.stringify(config, null, 2) + '\n');
+  } catch (err) {
+    console.log(`  ✗ 写入失败: ${err.message}`);
+    console.log('    可手动创建/编辑该文件，内容如下:\n');
+    console.log(JSON.stringify({ mcpServers: { netsuite: { command: process.execPath, args: [SCRIPT_PATH], env: {} } } }, null, 2));
+    process.exit(1);
+  }
+
+  console.log(`  ✓ 已写入: ${configFile}\n`);
+  console.log(`  写入内容:`);
+  console.log(`    netsuite → ${process.execPath} ${SCRIPT_PATH}\n`);
+  console.log(`  ╔══════════════════════════════════════════╗`);
+  console.log(`  ║   ✓ 安装完成！                           ║`);
+  console.log(`  ╚══════════════════════════════════════════╝\n`);
+  console.log('  下一步:');
+  console.log('    1. 完全退出 Kimi Work（托盘图标也要退出），重新打开');
+  console.log('    2. 新开一个会话，输入 /mcp 或直接问:');
+  console.log('       "帮我查询 NetSuite 里所有的 subsidiary"');
+  console.log('    3. 首次调用时会请求工具授权，允许即可\n');
+  console.log('  说明:');
+  console.log('    - Token 与 WorkBuddy 共用 (~/.ns-mcp/tokens.json)');
+  console.log('    - 任一客户端触发刷新，另一边也会用到新 token');
+  console.log('    - 如 Kimi Work 的目录被更新覆盖，重跑本命令即可\n');
+  process.exit(0);
+}
+
 const FORM_HTML = (existing) => `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -793,12 +883,15 @@ const args = process.argv.slice(2);
 
 if (args.includes('--setup') || args.includes('-s')) {
   runWebSetup();
+} else if (args.includes('--kimi')) {
+  installKimiWork();
 } else if (process.stdin.isTTY) {
   // Running directly without piped stdin — show help
   console.log('\n  NetSuite MCP Connector\n');
   console.log('  用法:');
-  console.log('    node ns-mcp-connector.js --setup    # Web 配置界面');
-  console.log('    node ns-mcp-connector.js            # MCP 代理（由 WorkBuddy 自动调用）\n');
+  console.log('    node ns-mcp-connector.js --setup    # Web 配置界面（首次授权）');
+  console.log('    node ns-mcp-connector.js --kimi     # 安装到 Kimi Work');
+  console.log('    node ns-mcp-connector.js            # MCP 代理（由客户端自动调用）\n');
   console.log('  首次使用请先运行 --setup 完成配置。\n');
 } else {
   // stdin is piped — running as MCP proxy (called by WorkBuddy)
