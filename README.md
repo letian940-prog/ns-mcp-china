@@ -1,6 +1,6 @@
 <div align="center">
 
-# NetSuite MCP for WorkBuddy
+# NetSuite MCP
 
 ### 让 AI 助手直接操作你的 NetSuite ERP
 
@@ -18,7 +18,7 @@
 
 ## 这是什么？
 
-**NetSuite MCP for WorkBuddy** 是一个连接器工具，让你的 AI 助手（如 WorkBuddy、Claude、Cursor）能够直接查询和操作 NetSuite ERP 系统——创建客户、跑报表、查数据，全部用自然语言完成。
+**NetSuite MCP** 是一个连接器工具，让你的 AI 助手（如 WorkBuddy、Kimi、Claude、Cursor）能够直接查询和操作 NetSuite ERP 系统——创建客户、跑报表、查数据，全部用自然语言完成。
 
 **你只需要做三件事：**
 1. 在 NetSuite 后台做一次集成配置（约 10 分钟）
