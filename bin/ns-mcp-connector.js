@@ -104,8 +104,8 @@ function saveToken(data) {
 }
 
 function isTokenValid(token) {
-  if (!token?.access_token?.expires_at) return false;
-  return Date.now() < (token.access_token.expires_at - 5 * 60 * 1000);
+  if (!token?.expires_at) return false;
+  return Date.now() < (token.expires_at - 5 * 60 * 1000);
 }
 
 async function refreshToken(token) {
@@ -269,7 +269,22 @@ async function ensureToken(token, envCreds) {
     }
   }
 
-  // 3. Try OAuth using env credentials
+  // 3. Silent OAuth in proxy mode is unreliable — the parent MCP client
+  //    times out the child process before the user finishes browser auth.
+  //    Only attempt it when running in a foreground TTY (manual --setup).
+  //    In proxy mode, throw a clear, actionable error instead.
+  if (!process.stdin.isTTY) {
+    const err = new Error(
+      'NetSuite token expired and refresh failed. ' +
+      'Re-authorize by running in a terminal:\n' +
+      '  node ' + SCRIPT_PATH + ' --setup\n' +
+      'Then fully restart ' + (process.env.WORKBUDDY_PARENT ? 'WorkBuddy' : 'this MCP client') + '.'
+    );
+    err.code = 'NS_TOKEN_REAUTH_REQUIRED';
+    throw err;
+  }
+
+  // 4. TTY mode: do OAuth interactively
   if (envCreds) {
     process.stderr.write('[ns-mcp] Starting OAuth flow...\n');
     return await doOAuthSilent(envCreds);
