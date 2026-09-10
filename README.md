@@ -18,7 +18,7 @@
 
 ## 这是什么？
 
-**NetSuite MCP** 是一个连接器工具，让你的 AI 助手（如 WorkBuddy、Kimi、Claude、Cursor）能够直接查询和操作 NetSuite ERP 系统——创建客户、跑报表、查数据，全部用自然语言完成。
+**NetSuite MCP** 是一个连接器工具，让你的 AI 助手（如 Kimi、Claude、Cursor）能够直接查询和操作 NetSuite ERP 系统——创建客户、跑报表、查数据，全部用自然语言完成。
 
 **你只需要做三件事：**
 1. 在 NetSuite 后台做一次集成配置（约 10 分钟）
@@ -30,7 +30,7 @@
 ### 它是怎么工作的？
 
 ```
-你 → AI 助手（WorkBuddy/Claude/Cursor）
+你 → AI 助手（Kimi/Claude/Cursor）
          │
          ▼
     本连接器（自动管理 Token）
@@ -71,7 +71,7 @@
 
 | 字段 | 填什么 | 说明 |
 |---|---|---|
-| Name | `WorkBuddy MCP` | 随便起名，自己认得就行 |
+| Name | `Kimi MCP` | 随便起名，自己认得就行 |
 | **Authorization Code Grant** | ✅ 勾选 | **必须勾，不能漏** |
 | **Public Client** | ✅ 勾选 | **必须勾，不勾会报错** |
 | Audience | ✅ `NetSuite Service Endpoint Runtime` | 勾选 |
@@ -183,13 +183,13 @@ node bin/ns-mcp-connector.js --setup
 
 #### 4.1 完全退出 AI 助手
 
-- **WorkBuddy**：`Cmd+Q` 完全退出（不是关窗口！），然后重新打开
+- **Kimi 桌面版**：完全退出（不是关窗口！），然后重新打开
 - **Claude Desktop**：完全退出后重新打开
 - **Cursor**：重启应用
 
 #### 4.2 信任连接器
 
-进入 **设置 → 连接器 → 自定义连接器**，找到 `netsuite-mcp-workbuddy`，点击 **Trust**。
+进入 **设置 → 连接器 → 自定义连接器**，找到 `netsuite-mcp`，点击 **Trust**。
 
 #### 4.3 测试连接
 
@@ -291,7 +291,7 @@ node bin/ns-mcp-connector.js --setup
 ```json
 {
   "mcpServers": {
-    "netsuite-mcp-workbuddy": {
+    "netsuite-mcp": {
       "command": "node",
       "args": ["/你的路径/ns-mcp-china/bin/ns-mcp-connector.js"],
       "env": {
@@ -324,7 +324,7 @@ node bin/ns-mcp-connector.js --kimi
 ~/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/kimi-code/home/mcp.json
 ```
 
-然后**完全退出 Kimi Work 并重启**，新开会话即可用。Token 与 WorkBuddy 共用（`~/.ns-mcp/tokens.json`），任一客户端刷新后另一边自动生效。
+然后**完全退出 Kimi Work 并重启**，新开会话即可用。Token 与各 AI 客户端共用（`~/.ns-mcp/tokens.json`），任一客户端刷新后另一边自动生效。
 
 也可以手动写该文件（Windows 路径为 `%APPDATA%\kimi-desktop\daimon-share\daimon\runtime\kimi-code\home\mcp.json`，或用环境变量 `KIMI_WORK_HOME` 指定自定义路径）：
 
@@ -401,7 +401,7 @@ ns-mcp-china/
 
 ## What is this?
 
-**NetSuite MCP for WorkBuddy** is a connector tool that lets your AI assistant (WorkBuddy, Claude, Cursor) directly query and operate your NetSuite ERP system — create customers, run reports, query data, all in natural language.
+**NetSuite MCP** is a connector tool that lets your AI assistant (Kimi, Claude, Cursor) directly query and operate your NetSuite ERP system — create customers, run reports, query data, all in natural language.
 
 **You only need to do three things:**
 1. Configure an integration in your NetSuite backend (~10 min)
@@ -413,7 +413,7 @@ After that, you can say to your AI: "List all subsidiaries", "Run the trial bala
 ### How does it work?
 
 ```
-You → AI Assistant (WorkBuddy/Claude/Cursor)
+You → AI Assistant (Kimi/Claude/Cursor)
          │
          ▼
     This Connector (auto-manages Token)
@@ -454,7 +454,7 @@ You → AI Assistant (WorkBuddy/Claude/Cursor)
 
 | Field | What to enter | Notes |
 |---|---|---|
-| Name | `WorkBuddy MCP` | Any name you'll recognize |
+| Name | `Kimi MCP` | Any name you'll recognize |
 | **Authorization Code Grant** | ✅ Check | **Must be checked** |
 | **Public Client** | ✅ Check | **Must be checked** |
 | Audience | ✅ `NetSuite Service Endpoint Runtime` | Check this |
@@ -566,13 +566,13 @@ Your browser will automatically open a configuration page. Follow these steps:
 
 #### 4.1 Fully Quit Your AI Assistant
 
-- **WorkBuddy**: `Cmd+Q` to fully quit (not just close the window!), then reopen
+- **Kimi Desktop**: fully quit (not just close the window!), then reopen
 - **Claude Desktop**: Fully quit and reopen
 - **Cursor**: Restart the app
 
 #### 4.2 Trust the Connector
 
-Go to **Settings → Connectors → Custom Connectors**, find `netsuite-mcp-workbuddy`, click **Trust**.
+Go to **Settings → Connectors → Custom Connectors**, find `netsuite-mcp`, click **Trust**.
 
 #### 4.3 Test the Connection
 
@@ -674,7 +674,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
 ```json
 {
   "mcpServers": {
-    "netsuite-mcp-workbuddy": {
+    "netsuite-mcp": {
       "command": "node",
       "args": ["/your/path/to/ns-mcp-china/bin/ns-mcp-connector.js"],
       "env": {
@@ -707,7 +707,7 @@ It writes the connector into Kimi Work's MCP config:
 ~/Library/Application Support/kimi-desktop/daimon-share/daimon/runtime/kimi-code/home/mcp.json
 ```
 
-Then **fully quit and restart Kimi Work** and start a new session. Tokens are shared with WorkBuddy (`~/.ns-mcp/tokens.json`) — a refresh from either client works for both.
+Then **fully quit and restart Kimi Work** and start a new session. Tokens are shared across AI clients (`~/.ns-mcp/tokens.json`) — a refresh from either client works for both.
 
 You can also write the file manually (Windows: `%APPDATA%\kimi-desktop\daimon-share\daimon\runtime\kimi-code\home\mcp.json`, or set the `KIMI_WORK_HOME` environment variable for a custom path):
 

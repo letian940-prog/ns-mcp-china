@@ -188,7 +188,7 @@ async function exchangeCodeForToken({ accountId, clientId, clientSecret, code, v
 }
 
 // ============================================================
-// MCP Proxy — Forward JSON-RPC between WorkBuddy and NetSuite
+// MCP Proxy — Forward JSON-RPC between the AI client and NetSuite
 // ============================================================
 
 function parseSSE(text) {
@@ -278,7 +278,7 @@ async function ensureToken(token, envCreds) {
       'NetSuite token expired and refresh failed. ' +
       'Re-authorize by running in a terminal:\n' +
       '  node ' + SCRIPT_PATH + ' --setup\n' +
-      'Then fully restart ' + (process.env.WORKBUDDY_PARENT ? 'WorkBuddy' : 'this MCP client') + '.'
+      'Then fully restart ' + (process.env.WORKBUDDY_PARENT ? 'the host AI app' : 'this MCP client') + '.'
     );
     err.code = 'NS_TOKEN_REAUTH_REQUIRED';
     throw err;
@@ -323,7 +323,7 @@ async function doOAuthSilent({ accountId, clientId, clientSecret }) {
 
       if (errParam) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end('<h2>Authorization failed: ' + errParam + '</h2><p>Return to WorkBuddy.</p>');
+        res.end('<h2>Authorization failed: ' + errParam + '</h2><p>You can close this tab.</p>');
         server.close();
         reject(new Error('OAuth error: ' + errParam));
         return;
@@ -337,7 +337,7 @@ async function doOAuthSilent({ accountId, clientId, clientSecret }) {
       }
       if (codeParam) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end('<h2>Authorization successful!</h2><p>You can close this tab and return to WorkBuddy.</p>');
+        res.end('<h2>Authorization successful!</h2><p>You can close this tab and return to your AI assistant.</p>');
         server.close();
         resolve(codeParam);
         return;
@@ -481,11 +481,11 @@ function updateMcpConfig(connectorPath) {
     }
   } catch {}
 
-  config.mcpServers['netsuite-mcp-workbuddy'] = {
+  config.mcpServers['netsuite-mcp'] = {
     command: process.execPath,
     args: [connectorPath],
     env: {},
-    description: 'NetSuite MCP for WorkBuddy (auto-managed token)',
+    description: 'NetSuite MCP (auto-managed token)',
     disabled: false,
   };
 
@@ -575,7 +575,7 @@ function installKimiWork() {
   console.log('       "帮我查询 NetSuite 里所有的 subsidiary"');
   console.log('    3. 首次调用时会请求工具授权，允许即可\n');
   console.log('  说明:');
-  console.log('    - Token 与 WorkBuddy 共用 (~/.ns-mcp/tokens.json)');
+  console.log('    - Token 与各 AI 客户端共用 (~/.ns-mcp/tokens.json)');
   console.log('    - 任一客户端触发刷新，另一边也会用到新 token');
   console.log('    - 如 Kimi Work 的目录被更新覆盖，重跑本命令即可\n');
   process.exit(0);
@@ -616,7 +616,7 @@ const FORM_HTML = (existing) => `<!DOCTYPE html>
   <div class="card">
     <div class="logo">N</div>
     <h1>连接 NetSuite MCP</h1>
-    <p class="sub">NetSuite MCP for WorkBuddy · 填写以下信息，一键连接</p>
+    <p class="sub">NetSuite MCP · 填写以下信息，一键连接</p>
     <p class="sub">填写以下信息，一键连接 NetSuite MCP 服务</p>
     <form id="form">
       <div class="field">
@@ -708,9 +708,8 @@ h1{font-size:22px;margin-bottom:8px}
   <div class="steps">
     <h3>下一步</h3>
     <ol>
-      <li><b>退出 WorkBuddy</b>（Cmd+Q，不是关窗口）</li>
-      <li><b>重新打开 WorkBuddy</b></li>
-      <li>进入 连接器 \u2192 自定义连接器 \u2192 找到 netsuite-mcp-workbuddy \u2192 点 Trust</li>
+      <li>到 Kimi 插件页「个人」页签，安装 <b>NetSuite MCP 连接器</b> 插件</li>
+      <li>新开会话（让 MCP 工具加载进来）</li>
       <li>告诉 AI：「查询 NetSuite 的所有 subsidiary」测试连接</li>
     </ol>
   </div>
@@ -871,7 +870,7 @@ async function runWebSetup() {
   server.listen(PORT, HOST, () => {
     const url = `http://${HOST}:${PORT}`;
     console.log('\n  ========================================');
-    console.log('  NetSuite MCP for WorkBuddy — 配置工具');
+    console.log('  NetSuite MCP — 配置工具');
     console.log('  ========================================');
     console.log(`\n  配置页面: ${url}`);
     console.log('\n  正在打开浏览器...\n');
@@ -909,6 +908,6 @@ if (args.includes('--setup') || args.includes('-s')) {
   console.log('    node ns-mcp-connector.js            # MCP 代理（由客户端自动调用）\n');
   console.log('  首次使用请先运行 --setup 完成配置。\n');
 } else {
-  // stdin is piped — running as MCP proxy (called by WorkBuddy)
+  // stdin is piped — running as MCP proxy (called by the AI client)
   runProxy();
 }

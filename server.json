@@ -1,15 +1,15 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "io.github.letian940-prog/netsuite-mcp-workbuddy",
-  "title": "NetSuite MCP for WorkBuddy",
+  "name": "io.github.bolton-z/netsuite-mcp",
+  "title": "NetSuite MCP (Kimi)",
   "description": "Connect any MCP-compatible AI assistant to NetSuite ERP with OAuth 2.0 Authorization Code + PKCE, automatic token refresh, and a web-based setup wizard. Provides 17 tools for record CRUD, SuiteQL, saved searches, reports, and metadata.",
   "status": "active",
   "repository": {
-    "url": "https://github.com/letian940-prog/ns-mcp-china",
+    "url": "https://github.com/Bolton-Z/ns-mcp-china",
     "source": "github"
   },
-  "version": "2.1.0",
-  "homepage": "https://github.com/letian940-prog/ns-mcp-china#readme",
+  "version": "2.3.0",
+  "homepage": "https://github.com/Bolton-Z/ns-mcp-china#readme",
   "license": "MIT",
   "keywords": [
     "netsuite",
@@ -27,8 +27,8 @@
     {
       "registry_type": "npm",
       "registry_base_url": "https://registry.npmjs.org",
-      "identifier": "netsuite-mcp-workbuddy",
-      "version": "2.1.0",
+      "identifier": "netsuite-mcp-kimi",
+      "version": "2.3.0",
       "transport": {
         "type": "stdio"
       },

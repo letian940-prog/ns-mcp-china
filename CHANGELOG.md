@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-09-10
+
+### Changed
+- **Rebrand**: WorkBuddy branding replaced with Kimi / generic "AI assistant" wording across the connector, setup wizard UI, and README
+- Setup success page now shows Kimi-specific next steps (install plugin from the personal tab, start a new session)
+- mcpServers config key: `netsuite-mcp-workbuddy` → `netsuite-mcp`
+- npm package name: `netsuite-mcp-workbuddy` → `netsuite-mcp-kimi`
+- server.json: id `io.github.bolton-z/netsuite-mcp`, repository now points to `Bolton-Z/ns-mcp-china`
+
 ## [2.2.0] - 2026-08-31
 
 ### Added

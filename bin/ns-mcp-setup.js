@@ -2,7 +2,7 @@
 /**
  * NS MCP Setup — OAuth 2.0 Authorization Code Flow with PKCE
  *
- * Connects WorkBuddy to NetSuite MCP using the same flow as Dify:
+ * Connects your AI assistant to NetSuite MCP using the same flow as Dify:
  *   1. Generate code_verifier + code_challenge (PKCE)
  *   2. Start local HTTP server on random port to capture callback
  *   3. Open browser to NetSuite's authorization endpoint
@@ -401,8 +401,8 @@ async function main() {
   console.log(`  ║   ✓ 配置完成！                                        ║`);
   console.log(`  ╚════════════════════════════════════════════════════════╝`);
   console.log('\n  下一步：');
-  console.log('    1. 完全退出 WorkBuddy 然后重新打开');
-  console.log('    2. 进入 连接器 > 自定义连接器 > 找到 "ns-mcp-china" > 点 Trust');
+  console.log('    1. 完全退出 Kimi 桌面版然后重新打开');
+  console.log('    2. 到插件页「个人」页签安装 NetSuite MCP 连接器插件');
   console.log('    3. 告诉 AI "查询 NetSuite 的所有 subsidiary" 测试连接');
   console.log('\n  Token 管理：');
   console.log(`    - access_token ${Math.round(expiresIn / 60)} 分钟后过期`);
