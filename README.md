@@ -18,7 +18,7 @@
 
 ## 这是什么？
 
-**NetSuite MCP** 是一个连接器工具，让你的 AI 助手（如 Kimi、Claude、Cursor）能够直接查询和操作 NetSuite ERP 系统——创建客户、跑报表、查数据，全部用自然语言完成。
+**NetSuite MCP** 是一个连接器工具，让你的 AI 助手（各类 AI 助理，如 Kimi、Claude、Cursor）能够直接查询和操作 NetSuite ERP 系统——创建客户、跑报表、查数据，全部用自然语言完成。
 
 **你只需要做三件事：**
 1. 在 NetSuite 后台做一次集成配置（约 10 分钟）
@@ -30,7 +30,7 @@
 ### 它是怎么工作的？
 
 ```
-你 → AI 助手（Kimi/Claude/Cursor）
+你 → AI 助理
          │
          ▼
     本连接器（自动管理 Token）
@@ -71,7 +71,7 @@
 
 | 字段 | 填什么 | 说明 |
 |---|---|---|
-| Name | `Kimi MCP` | 随便起名，自己认得就行 |
+| Name | `AI Assistant MCP` | 随便起名，自己认得就行 |
 | **Authorization Code Grant** | ✅ 勾选 | **必须勾，不能漏** |
 | **Public Client** | ✅ 勾选 | **必须勾，不勾会报错** |
 | Audience | ✅ `NetSuite Service Endpoint Runtime` | 勾选 |
@@ -183,7 +183,7 @@ node bin/ns-mcp-connector.js --setup
 
 #### 4.1 完全退出 AI 助手
 
-- **Kimi 桌面版**：完全退出（不是关窗口！），然后重新打开
+- **AI 助理**：完全退出应用（不是关窗口！），然后重新打开
 - **Claude Desktop**：完全退出后重新打开
 - **Cursor**：重启应用
 
@@ -401,7 +401,7 @@ ns-mcp-china/
 
 ## What is this?
 
-**NetSuite MCP** is a connector tool that lets your AI assistant (Kimi, Claude, Cursor) directly query and operate your NetSuite ERP system — create customers, run reports, query data, all in natural language.
+**NetSuite MCP** is a connector tool that lets your AI assistant directly query and operate your NetSuite ERP system — create customers, run reports, query data, all in natural language.
 
 **You only need to do three things:**
 1. Configure an integration in your NetSuite backend (~10 min)
@@ -413,7 +413,7 @@ After that, you can say to your AI: "List all subsidiaries", "Run the trial bala
 ### How does it work?
 
 ```
-You → AI Assistant (Kimi/Claude/Cursor)
+You → AI Assistant
          │
          ▼
     This Connector (auto-manages Token)
@@ -454,7 +454,7 @@ You → AI Assistant (Kimi/Claude/Cursor)
 
 | Field | What to enter | Notes |
 |---|---|---|
-| Name | `Kimi MCP` | Any name you'll recognize |
+| Name | `AI Assistant MCP` | Any name you'll recognize |
 | **Authorization Code Grant** | ✅ Check | **Must be checked** |
 | **Public Client** | ✅ Check | **Must be checked** |
 | Audience | ✅ `NetSuite Service Endpoint Runtime` | Check this |
@@ -566,7 +566,7 @@ Your browser will automatically open a configuration page. Follow these steps:
 
 #### 4.1 Fully Quit Your AI Assistant
 
-- **Kimi Desktop**: fully quit (not just close the window!), then reopen
+- **Your AI assistant**: fully quit (not just close the window!), then reopen
 - **Claude Desktop**: Fully quit and reopen
 - **Cursor**: Restart the app
 

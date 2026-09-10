@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.1] - 2026-09-10
+
+### Changed
+- Product wording neutralized from "Kimi" to generic "AI 助理 / AI assistant" across the setup wizard, legacy CLI, and README (Kimi Work-specific integration docs unchanged)
+- npm package name: `netsuite-mcp-kimi` → `netsuite-mcp`
+- server.json title: "NetSuite MCP (Kimi)" → "NetSuite MCP"
+
 ## [2.3.0] - 2026-09-10
 
 ### Changed

@@ -1,11 +1,11 @@
 {
-  "name": "netsuite-mcp-kimi",
-  "version": "2.3.0",
-  "description": "NetSuite MCP for Kimi — Connect any MCP-compatible AI assistant to NetSuite ERP with OAuth 2.0, automatic token refresh, and a web-based setup wizard",
+  "name": "netsuite-mcp",
+  "version": "2.3.1",
+  "description": "NetSuite MCP — Connect any AI assistant to NetSuite ERP with OAuth 2.0, automatic token refresh, and a web-based setup wizard",
   "type": "module",
   "main": "bin/ns-mcp-connector.js",
   "bin": {
-    "netsuite-mcp-kimi": "bin/ns-mcp-connector.js",
+    "netsuite-mcp": "bin/ns-mcp-connector.js",
     "ns-mcp-setup": "bin/ns-mcp-connector.js"
   },
   "scripts": {
@@ -24,7 +24,7 @@
     "llm",
     "oauth2",
     "pkce",
-    "kimi"
+    "ai-assistant"
   ],
   "author": "",
   "license": "MIT",

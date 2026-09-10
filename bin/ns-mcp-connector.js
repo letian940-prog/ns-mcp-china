@@ -708,7 +708,7 @@ h1{font-size:22px;margin-bottom:8px}
   <div class="steps">
     <h3>下一步</h3>
     <ol>
-      <li>到 Kimi 插件页「个人」页签，安装 <b>NetSuite MCP 连接器</b> 插件</li>
+      <li>在你的 AI 助理（如 Kimi）中安装 <b>NetSuite MCP 连接器</b> 插件</li>
       <li>新开会话（让 MCP 工具加载进来）</li>
       <li>告诉 AI：「查询 NetSuite 的所有 subsidiary」测试连接</li>
     </ol>

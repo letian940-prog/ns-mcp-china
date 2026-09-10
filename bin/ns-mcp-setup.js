@@ -401,8 +401,8 @@ async function main() {
   console.log(`  ║   ✓ 配置完成！                                        ║`);
   console.log(`  ╚════════════════════════════════════════════════════════╝`);
   console.log('\n  下一步：');
-  console.log('    1. 完全退出 Kimi 桌面版然后重新打开');
-  console.log('    2. 到插件页「个人」页签安装 NetSuite MCP 连接器插件');
+  console.log('    1. 完全退出你的 AI 助理，然后重新打开');
+  console.log('    2. 到你的 AI 助理插件市场安装 NetSuite MCP 连接器插件');
   console.log('    3. 告诉 AI "查询 NetSuite 的所有 subsidiary" 测试连接');
   console.log('\n  Token 管理：');
   console.log(`    - access_token ${Math.round(expiresIn / 60)} 分钟后过期`);
